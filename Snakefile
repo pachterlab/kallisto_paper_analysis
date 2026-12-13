@@ -14,10 +14,10 @@ rule all:
         ERCC_EMSAR_101_IDX,
         expand("simulations/NA12716_7/NA12716_7_{end}.fastq.gz", end = [1,2]),
         expand("personalized_simulation/NA12716_7/NA12716_7_{end}.fastq.gz", end = [1,2]),
-        "annotation/Homo_sapiens.GRCh38.80.gtf",
-        "annotation/Homo_sapiens.GRCh38.80.fa",
-        "genome/Homo_sapiens.GRCh38.dna.primary_assembly.fa",
-        "annotation/NA12716.fa",
+        ANNO_GTF,
+        ANNO_FA,
+        GENOME_FA,
+        ANNO + "/NA12716.fa",
         "personalized_simulation/NA12716_7/NA12716.hap"
 
 
@@ -191,7 +191,7 @@ rule make_symlinks:
 
 rule get_genome:
      output:
-        "genome/Homo_sapiens.GRCh38.dna.primary_assembly.fa"
+        GENOME_FA
      shell:
         "mkdir -p genome; cd genome; "
         "wget ftp://ftp.ensembl.org/pub/release-80/fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz; "
@@ -200,10 +200,10 @@ rule get_genome:
 
 rule get_anno:
      input:
-        "genome/Homo_sapiens.GRCh38.dna.primary_assembly.fa"
+        GENOME_FA
      output:
-        "annotation/Homo_sapiens.GRCh38.80.gtf",
-        "annotation/Homo_sapiens.GRCh38.80.fa"
+        ANNO_GTF,
+        ANNO_FA
      shell:
         "mkdir -p annotation; cd annotation; "
         "wget ftp://ftp.ensembl.org/pub/release-80/gtf/homo_sapiens/Homo_sapiens.GRCh38.80.gtf.gz; "
@@ -213,7 +213,7 @@ rule get_anno:
 
 rule get_personal:
      output:
-        "annotation/NA12716.fa",
+        ANNO + "/NA12716.fa",
         "personalized_simulation/NA12716_7/NA12716.hap"
      shell:
         "mkdir -p annotation; cd annotation; "
