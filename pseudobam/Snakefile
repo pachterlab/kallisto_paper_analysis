@@ -69,7 +69,7 @@ rule kallisto_pseudobam_simulation:
         KALLISTO + " quant -i {KAL_IDX} "
         "--pseudobam "
         "-o {output[0]} "
-        "{input[0]} {input[1]} | samtools view -Sb - > {output[2]}"
+        "{input[1]} {input[2]} | samtools view -Sb - > {output[2]}"
 
 
 rule kallisto_pseudobam_real_data:
@@ -87,4 +87,4 @@ rule kallisto_pseudobam_real_data:
         KALLISTO + " quant -i {KAL_IDX} "
         "--pseudobam "
         "-o {output[0]} "
-        "{input[0]} {input[1]} | samtools view -Sb - > {output[2]}"
+        "{input[1]} {input[2]} | samtools view -Sb - > {output[2]}"
