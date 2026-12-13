@@ -22,6 +22,10 @@ Let's first get info on all the data
 
 ```{r,echo=FALSE}
 base_dir <- "../../NA12716_7/rsem/sim/30000000"
+# ADDED FOR REPRODUCTION: number of simulations to load (paper: 20); staged run default 3
+n_sims <- as.integer(Sys.getenv("REPRO_SLOW_SIMS", "3"))
+sim_ids <- 1:n_sims
+dir.create("../img", showWarnings = FALSE)
 # base_dir <- "~/kallisto_paper_analysis/simulations_hisat/NA12716_7/rsem/sim/30000000"
 ```
 
@@ -37,7 +41,7 @@ get_oracle_mean_fl <- function(oracle) {
 Load all data:
 
 ```{r,warning=FALSE,cache=TRUE,echo=FALSE}
-all_oracle <- lapply(1:20,
+all_oracle <- lapply(sim_ids,
   function(id) {
     fname <- file.path(base_dir, paste0(id, ".sim.isoforms.results"))
     result <- read.table(fname, header = TRUE, stringsAsFactors = FALSE) %>%
@@ -48,7 +52,7 @@ all_oracle <- lapply(1:20,
 ```
 
 ```{r,warning=FALSE,cache=TRUE}
-all_xprs <- lapply(1:20,
+all_xprs <- lapply(sim_ids,
   function(id)
   {
     fname <- file.path(base_dir, id, "express", "results.xprs")
@@ -70,8 +74,14 @@ get_tot_counts <- function(xprs_res) {
 xprs_tot_counts <- lapply(all_xprs, get_tot_counts)
 ```
 
+```{r}
+# ADDED FOR REPRODUCTION: `oracle_mfl` is used below but never defined in the published Rmd
+# (the helper get_oracle_mean_fl above is never called); this is the evident intent.
+oracle_mfl <- lapply(all_oracle, get_oracle_mean_fl)
+```
+
 ```{r,warning=FALSE,cache=TRUE}
-all_cufflinks_tophat <- lapply(1:20,
+all_cufflinks_tophat <- lapply(sim_ids,
   function(id) {
     fname <- file.path(base_dir, id, "cufflinks/tophat", "isoforms.fpkm_tracking")
 
@@ -86,7 +96,7 @@ all_cufflinks_tophat <- lapply(1:20,
     cufflinks
   })
 
-all_cufflinks_hisat <- lapply(1:20,
+all_cufflinks_hisat <- lapply(sim_ids,
   function(id) {
     fname <- file.path(base_dir, id, "cufflinks/hisat", "isoforms.fpkm_tracking")
 
@@ -118,7 +128,7 @@ read_emsar <- function(fname) {
   df
 }
 
-all_emsar <- lapply(1:20,
+all_emsar <- lapply(sim_ids,
   function(id) {
     fname <- file.path(base_dir, id, "emsar", "emsar.0.fpkm")
     read_emsar(fname)
@@ -126,7 +136,7 @@ all_emsar <- lapply(1:20,
 ```
 
 ```{r,warning=FALSE,cache=TRUE}
-all_rsem <- lapply(1:20,
+all_rsem <- lapply(sim_ids,
   function(id)
   {
     fname <- file.path(base_dir, id, "rsem", "out.isoforms.results")
@@ -134,7 +144,7 @@ all_rsem <- lapply(1:20,
   })
 ```
 ```{r,warning=FALSE}
-all_sailfish <- lapply(1:20,
+all_sailfish <- lapply(sim_ids,
   function(id)
   {
     fname <- file.path(base_dir, id, "sailfish", "quant.sf")
@@ -160,7 +170,7 @@ all_sailfish <- lapply(all_sailfish, function(x) {
 ```
 
 ```{r,warning=FALSE}
-all_kallisto <- lapply(1:20,
+all_kallisto <- lapply(sim_ids,
   function(id)
   {
     fname <- file.path(base_dir, id, "kallisto", "abundance.h5")
@@ -377,25 +387,25 @@ load_timings <- function(nsim, method_name, fname, type) {
 load the quantification times
 
 ```{r,echo=FALSE}
-sailfish_times <- load_timings(20, "Sailfish", "sailfish.json", 'quant')
-cufflinks_tophat_times <- load_timings(20, "TopHat2\n+\nCufflinks",
+sailfish_times <- load_timings(n_sims, "Sailfish", "sailfish.json", 'quant')
+cufflinks_tophat_times <- load_timings(n_sims, "TopHat2\n+\nCufflinks",
   "cufflinks_tophat.json", 'quant')
-cufflinks_hisat_times <- load_timings(20, "HISAT\n+\nCufflinks",
+cufflinks_hisat_times <- load_timings(n_sims, "HISAT\n+\nCufflinks",
   "cufflinks_hisat.json", 'quant')
-express_times <- load_timings(20, "Bowtie2\n+\neXpress", "express.json", 'quant')
-rsem_times <- load_timings(20, "Bowtie2\n+\nRSEM", "rsem.json", 'quant')
-emsar_times <- load_timings(20, "Bowtie2\n+\nEMSAR", "emsar.json", 'quant')
-kallisto_times <- load_timings(20, "kallisto", "kallisto.json", 'quant')
+express_times <- load_timings(n_sims, "Bowtie2\n+\neXpress", "express.json", 'quant')
+rsem_times <- load_timings(n_sims, "Bowtie2\n+\nRSEM", "rsem.json", 'quant')
+emsar_times <- load_timings(n_sims, "Bowtie2\n+\nEMSAR", "emsar.json", 'quant')
+kallisto_times <- load_timings(n_sims, "kallisto", "kallisto.json", 'quant')
 ```
 
 load the alignments times
 
 ```{r}
-tophat_times <- load_timings(20, "TopHat2\n+\nCufflinks", "tophat.json", 'align')
-hisat_times <- load_timings(20, "HISAT\n+\nCufflinks", "hisat.json", 'align')
-bwt2_times <- load_timings(20, "Bowtie2\n+\neXpress", "bwt2.json", 'align')
-bwt2_emsar_times <- load_timings(20, "Bowtie2\n+\nEMSAR", "bwt2.json", 'align')
-bwt2_rsem_times <- load_timings(20, "Bowtie2\n+\nRSEM", "bwt2_rsem.json", 'align')
+tophat_times <- load_timings(n_sims, "TopHat2\n+\nCufflinks", "tophat.json", 'align')
+hisat_times <- load_timings(n_sims, "HISAT\n+\nCufflinks", "hisat.json", 'align')
+bwt2_times <- load_timings(n_sims, "Bowtie2\n+\neXpress", "bwt2.json", 'align')
+bwt2_emsar_times <- load_timings(n_sims, "Bowtie2\n+\nEMSAR", "bwt2.json", 'align')
+bwt2_rsem_times <- load_timings(n_sims, "Bowtie2\n+\nRSEM", "bwt2_rsem.json", 'align')
 ```
 
 ```{r}
