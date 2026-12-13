@@ -6,7 +6,16 @@
 import csv, io, os, re, sys, urllib.request
 URL = ("https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP025982&result=read_run"
        "&fields=run_accession,sample_title&format=tsv")
-txt = urllib.request.urlopen(URL, timeout=300).read().decode()
+import time
+for attempt in range(6):          # the ENA portal API intermittently answers HTTP 500 / times out
+    try:
+        txt = urllib.request.urlopen(URL, timeout=300).read().decode()
+        break
+    except Exception as e:
+        sys.stderr.write("ENA request failed (%s), retrying\n" % e)
+        time.sleep(30)
+else:
+    sys.exit("could not fetch the ENA run table")
 reps = {}
 for r in csv.DictReader(io.StringIO(txt), delimiter="\t"):
     m = re.match(r"SEQC_ILM_BGI_A_([1-4])_", r["sample_title"])
