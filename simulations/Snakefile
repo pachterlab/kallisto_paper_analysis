@@ -86,7 +86,6 @@ rule rsem_prepare:
 
 rule sailfish_index:
     input:
-        SAILFISH,
         ANNO_FA
     output:
         SAILFISH_IDX 
@@ -294,7 +293,6 @@ rule tophat_rsem_sim:
 
 rule hisat_rsem_sim:
     input:
-        HISAT,
         "{sample}/rsem/sim/{nreads}/{sim_id}_1.fq.gz",
         "{sample}/rsem/sim/{nreads}/{sim_id}_2.fq.gz",
         HISAT_SPLICESITES,
@@ -322,7 +320,6 @@ rule hisat_rsem_sim:
 
 rule sailfish_rsem_sim:
     input:
-        SAILFISH,
         "{sample}/rsem/sim/{nreads}/{sim_id}_1.fq.gz",
         "{sample}/rsem/sim/{nreads}/{sim_id}_2.fq.gz",
         SAILFISH_IDX
@@ -401,7 +398,6 @@ rule express_rsem_sim:
 # run kallisto on RSEM simulations
 rule kallisto_rsem_sim:
     input:
-        KALLISTO,
         "{sample}/rsem/sim/{nreads}/{sim_id}_1.fq.gz",
         "{sample}/rsem/sim/{nreads}/{sim_id}_2.fq.gz",
         KAL_IDX
@@ -421,7 +417,6 @@ rule kallisto_rsem_sim:
 # Run kallisto on RSEM simulations
 rule kallisto_rsem_sim_bs:
     input:
-        KALLISTO,
         "{sample}/rsem/sim/{nreads}/{sim_id}_1.fq.gz",
         "{sample}/rsem/sim/{nreads}/{sim_id}_2.fq.gz",
         KAL_IDX
@@ -494,7 +489,6 @@ rule drop_transcripts:
 
 rule kallisto_dt_index:
     input:
-        KALLISTO,
         "{sample}/rsem/sim/{nreads}/{sim_id}/dropped_transcripts/" + ANNO_PREFIX + "_dt.fa"
     output:
         "{sample}/rsem/sim/{nreads}/{sim_id}/dropped_transcripts/" + ANNO_PREFIX + "_dt.kidx"
@@ -506,7 +500,6 @@ rule kallisto_dt_index:
 # run kallisto
 rule run_kallisto_dt:
      input:
-        KALLISTO,
         "{sample}/rsem/sim/{nreads}/{sim_id}_1.fq.gz",
         "{sample}/rsem/sim/{nreads}/{sim_id}_2.fq.gz",
         "{sample}/rsem/sim/{nreads}/{sim_id}/dropped_transcripts/" + ANNO_PREFIX + "_dt.kidx"

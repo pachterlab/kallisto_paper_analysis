@@ -48,7 +48,6 @@ rule kal_idx:
 
 rule kallisto_bias:
     input:
-        KALLISTO,
         'simdata/{sim}/sim_1.fa.gz',
         'simdata/{sim}/sim_2.fa.gz',
         BAE_KAL_IDX
@@ -69,7 +68,6 @@ rule kallisto_bias:
 
 rule kallisto:
     input:
-        KALLISTO,
         'simdata/{sim}/sim_1.fa.gz',
         'simdata/{sim}/sim_2.fa.gz',
         BAE_KAL_IDX
