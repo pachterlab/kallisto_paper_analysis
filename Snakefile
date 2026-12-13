@@ -158,8 +158,8 @@ rule emsar_ercc_index_100:
         ERCC_EMSAR_100_IDX
     threads:
         N_THREADS
-    run:
-        SOFTWARE_PRE + '/emsar/emsar-build -P -p {threads} {ERCC_ANNO_FA} 100 {IDX} {ANNO_PREF}_ercc_emsar_100'
+    shell:
+        SOFTWARE_PRE + '/emsar/emsar-build -P -p {threads} {ERCC_ANNO_FA} 100 {IDX} {ANNO_PREFIX}_ercc_emsar_100'
 
 
 rule emsar_ercc_index_101:
@@ -169,8 +169,8 @@ rule emsar_ercc_index_101:
         ERCC_EMSAR_101_IDX
     threads:
         N_THREADS
-    run:
-        SOFTWARE_PRE + '/emsar/emsar-build -P -p {threads} {ERCC_ANNO_FA} 101 {IDX} {ANNO_PREF}_ercc_emsar_101'
+    shell:
+        SOFTWARE_PRE + '/emsar/emsar-build -P -p {threads} {ERCC_ANNO_FA} 101 {IDX} {ANNO_PREFIX}_ercc_emsar_101'
 
 
 rule get_geuvadis:
