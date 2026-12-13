@@ -220,3 +220,14 @@ rule get_personal:
         "wget -O NA12716.fa http://bio.math.berkeley.edu/kallisto/NA12716.fa; "
         "cd ../personalized_simulation/NA12716_7/; "
         "wget -O NA12716.hap http://bio.math.berkeley.edu/kallisto/NA12716.hap; "
+
+
+# ADDED FOR REPRODUCTION: the published Snakefile has no rule (and the repo no file) for index/ERCC.fa.
+# ercc_gtf above assumes one sequence line per record, so the vendor FASTA is linearised.
+rule get_ercc:
+     output:
+        ERCC_FA
+     shell:
+        "mkdir -p {IDX}; cd {IDX}; "
+        "wget -O ERCC92.zip https://assets.thermofisher.com/TFS-Assets/LSG/manuals/ERCC92.zip; "
+        "unzip -p ERCC92.zip ERCC92.fa | awk '/^>/{{if(s)print s; print; s=\"\"; next}} {{s=s $0}} END{{print s}}' > {output}"
