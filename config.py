@@ -1,7 +1,11 @@
-# this should be the only path that you need to modify
-BASE_PATH = "/home/hjp/kallisto_paper_analysis"
+import os
 
-N_THREADS = 40
+# BASE_PATH is the directory that holds this file, so nothing has to be edited
+# after cloning. config.py is pulled in with snakemake's `include:`, which keeps
+# the absolute path of the file being included on top of workflow.included_stack.
+BASE_PATH = os.path.dirname(os.path.abspath(workflow.included_stack[-1]))
+
+N_THREADS = 20
 
 # annotation stuff
 IDX = BASE_PATH + "/index"
