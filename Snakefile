@@ -18,7 +18,7 @@ rule all:
         "annotation/Homo_sapiens.GRCh38.80.fa",
         "genome/Homo_sapiens.GRCh38.dna.primary_assembly.fa",
         "annotation/NA12716.fa",
-        "personalized_simulation/NA12716_7/NA12716_7.hap"
+        "personalized_simulation/NA12716_7/NA12716.hap"
 
 
 rule ercc_gtf:
@@ -177,8 +177,7 @@ rule get_geuvadis:
      output:
         "simulations/NA12716_7/NA12716_7_{end}.fastq.gz"
      shell:
-        "wget -O simulations/NA12716_7/NA12716_7_{wildcards.end}.fastq.gz ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR188/ERR188140/ERR188140_{wildcards.end}.fastq.gz; "
-        "ln -s simulations/NA12716_7/NA12716_7_{wildcards.end}.fastq.gz personalized_simulation/NA12716_7/NA12716_7_{wildcards.end}.fastq.gz"
+        "wget -O simulations/NA12716_7/NA12716_7_{wildcards.end}.fastq.gz ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR188/ERR188140/ERR188140_{wildcards.end}.fastq.gz"
 
 
 rule make_symlinks:
@@ -194,17 +193,19 @@ rule get_genome:
      output:
         "genome/Homo_sapiens.GRCh38.dna.primary_assembly.fa"
      shell:
-        "cd genome; "
+        "mkdir -p genome; cd genome; "
         "wget ftp://ftp.ensembl.org/pub/release-80/fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz; "
         "gunzip Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz"
 
 
 rule get_anno:
+     input:
+        "genome/Homo_sapiens.GRCh38.dna.primary_assembly.fa"
      output:
         "annotation/Homo_sapiens.GRCh38.80.gtf",
         "annotation/Homo_sapiens.GRCh38.80.fa"
      shell:
-        "cd annotation; "
+        "mkdir -p annotation; cd annotation; "
         "wget ftp://ftp.ensembl.org/pub/release-80/gtf/homo_sapiens/Homo_sapiens.GRCh38.80.gtf.gz; "
         "gunzip Homo_sapiens.GRCh38.80.gtf.gz; "
         "gffread Homo_sapiens.GRCh38.80.gtf -g ../genome/Homo_sapiens.GRCh38.dna.primary_assembly.fa -w Homo_sapiens.GRCh38.80.fa; "
@@ -213,8 +214,9 @@ rule get_anno:
 rule get_personal:
      output:
         "annotation/NA12716.fa",
-        "personalized_simulation/NA12716_7/NA12716_7.hap"
+        "personalized_simulation/NA12716_7/NA12716.hap"
      shell:
-        "wget http://lmcb.math.berkeley.edu/kallisto/NA12716.fa; "
+        "mkdir -p annotation; cd annotation; "
+        "wget -O NA12716.fa http://bio.math.berkeley.edu/kallisto/NA12716.fa; "
         "cd ../personalized_simulation/NA12716_7/; "
-        "wget http://lmcb.math.berkeley.edu/kallisto/NA12716.hap; "
+        "wget -O NA12716.hap http://bio.math.berkeley.edu/kallisto/NA12716.hap; "
