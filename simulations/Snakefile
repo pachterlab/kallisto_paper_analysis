@@ -214,7 +214,7 @@ rule rsem_simulate:
             "--seed", "{wildcards.sim_num}"
             ])
         shell(cmd)
-        shell("gzip -f {0}*.fq".format( res ))
+        shell("gzip -f {0}_*.fq".format( res ))
 
 
 ########################################################################
