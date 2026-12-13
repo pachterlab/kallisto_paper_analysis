@@ -585,7 +585,7 @@ rule rsem_bootstrap:
         shell("mkdir -p " + out_path)
         out_prefix = out_path + "/out"
         cmd = " ".join(["rsem-calculate-expression", "--calc-ci", "--bam", "--paired-end",
-            "--no-bam-output", "-p {threads}", "{input}", RSEM_REF, out_prefix])
+            "--no-bam-output", "-p {threads}", "{input}", ANNO_RSEM, out_prefix])  # REPRODUCTION: RSEM_REF is not defined anywhere; ANNO_RSEM is the config.py name for the same reference
         shell(cmd)
 
 
