@@ -72,7 +72,8 @@ rule bgi_samples:
     output:
         expand('metadata/A/BGI/{rep}/runs.txt', rep = range(1, 5))
     shell:
-        source_r('R', 'get_samp_a.R')
+        # REPRODUCTION: R/get_samp_a.R needs the missing R/seqc_helpers.R; see the reconstructed script
+        'python3 R/get_samp_a_reconstructed.py'
 
 
 rule bgi_fastq_dump:
@@ -419,12 +420,14 @@ rule fastq_dump:
         'benchmarks/{id}/fastq_dump.json'
     threads: 1
     run:
+        # REPRODUCTION: the published rule has no input, so '-O {input}' expands to nothing and
+        # 'gzip {output}' is applied to the .gz names; write into data/<id> and gzip the dumps
         shell('fastq-dump '
         '--split-files '
-        '-O {input} '
+        '-O data/{wildcards.id} '
         '{wildcards.id}')
-        shell('gzip {output[0]}')
-        shell('gzip {output[1]}')
+        shell('gzip data/{wildcards.id}/{wildcards.id}_1.fastq')
+        shell('gzip data/{wildcards.id}/{wildcards.id}_2.fastq')
 
 
 def merge_deep_a(wildcards):
