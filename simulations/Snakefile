@@ -8,6 +8,11 @@ HUMAN_PRE = "NA12716_7"
 # total number of simulations
 SIMS_LIST = [i for i in range(1, 21)]
 
+# ADDED FOR REPRODUCTION (staged run): simulations on which the slow alignment-based
+# pipelines are run. Set REPRO_SLOW_SIMS=20 to run them on all simulations as in the paper.
+import os
+SLOW_SIMS_LIST = [i for i in range(1, int(os.environ.get("REPRO_SLOW_SIMS", "3")) + 1)]
+
 
 rule all:
     input:
@@ -130,7 +135,7 @@ rule emsar_index:
         ANNO_FA
     output:
         "{0}/{1}_emsar.rsh".format(IDX, ANNO_PREFIX)
-    run:
+    shell:
         '{EMSAR_BUILD} -P -p 4 {ANNO_FA} 75 {IDX} {ANNO_PREFIX}_emsar'
 
 
@@ -519,13 +524,13 @@ rule run_kallisto_dt:
 rule sim_report:
      input:
         "analysis/R/NA12716_7_rsem.Rmd",
-#        expand(HUMAN_PRE + "/rsem/sim/30000000/{id}/express/results.xprs", id = SIMS_LIST ),
-#        expand(HUMAN_PRE + "/rsem/sim/30000000/{id}/rsem/out.isoforms.results", id = SIMS_LIST ),
-#        expand(HUMAN_PRE + "/rsem/sim/30000000/{id}/cufflinks/tophat/isoforms.fpkm_tracking", id = SIMS_LIST ),
-#        expand(HUMAN_PRE + "/rsem/sim/30000000/{id}/cufflinks/hisat/isoforms.fpkm_tracking", id = SIMS_LIST ),
-#        expand(HUMAN_PRE + "/rsem/sim/30000000/{id}/emsar/emsar.0.fpkm", id = SIMS_LIST ),
-#        expand(HUMAN_PRE + "/rsem/sim/30000000/{id}/kallisto/abundance.h5", id = SIMS_LIST ),
-#        expand(HUMAN_PRE + "/rsem/sim/30000000/{id}/sailfish/quant.sf", id = SIMS_LIST ),
+        expand(HUMAN_PRE + "/rsem/sim/30000000/{id}/express/results.xprs", id = SLOW_SIMS_LIST ),
+        expand(HUMAN_PRE + "/rsem/sim/30000000/{id}/rsem/out.isoforms.results", id = SLOW_SIMS_LIST ),
+        expand(HUMAN_PRE + "/rsem/sim/30000000/{id}/cufflinks/tophat/isoforms.fpkm_tracking", id = SLOW_SIMS_LIST ),
+        expand(HUMAN_PRE + "/rsem/sim/30000000/{id}/cufflinks/hisat/isoforms.fpkm_tracking", id = SLOW_SIMS_LIST ),
+        expand(HUMAN_PRE + "/rsem/sim/30000000/{id}/emsar/emsar.0.fpkm", id = SLOW_SIMS_LIST ),
+        expand(HUMAN_PRE + "/rsem/sim/30000000/{id}/kallisto/abundance.h5", id = SIMS_LIST ),
+        expand(HUMAN_PRE + "/rsem/sim/30000000/{id}/sailfish/quant.sf", id = SIMS_LIST ),
 #        expand(HUMAN_PRE + "/rsem/sim/30000000/{id}/dropped_transcripts/kallisto/abundance.h5", id=[1]),
      output:
         "analysis/R/NA12716_7_rsem.html"
