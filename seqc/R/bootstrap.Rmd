@@ -53,11 +53,12 @@ ss_summary
 aggregate by genes
 
 ```{r}
-mart <- biomaRt::useMart(biomart = "ENSEMBL_MART_ENSEMBL",
-  dataset = "hsapiens_gene_ensembl", host="sep2015.archive.ensembl.org")
-t2g <- biomaRt::getBM(
-  attributes = c("ensembl_transcript_id", "ensembl_gene_id",
-    "external_gene_name"), mart = mart)
+# REPRODUCTION: the original biomaRt query (host sep2015.archive.ensembl.org) no longer
+# works: that archive host is gone and biomaRt 2.36 cannot open archive hosts at all.
+# The same three attributes were fetched from the Ensembl 80 BioMart
+# (may2015.archive.ensembl.org, matching the r80 annotation) into data/ensembl80_t2g.tsv.
+t2g <- read.delim("../data/ensembl80_t2g.tsv", header = FALSE, stringsAsFactors = FALSE,
+  quote = "", col.names = c("ensembl_transcript_id", "ensembl_gene_id", "external_gene_name"))
 t2g <- dplyr::rename(t2g,
   target_id = ensembl_transcript_id, ens_gene = ensembl_gene_id)
 ```

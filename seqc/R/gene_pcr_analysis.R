@@ -2,11 +2,12 @@ library(data.table)
 library(dplyr)
 library(mamabear)
 
-mart <- biomaRt::useMart(biomart = "ENSEMBL_MART_ENSEMBL",
-dataset = "hsapiens_gene_ensembl", host="sep2015.archive.ensembl.org")
-transcripts_to_genes <- biomaRt::getBM(
-  attributes = c("ensembl_transcript_id", "ensembl_gene_id",
-    "external_gene_name"), mart = mart)
+# REPRODUCTION: the original biomaRt query (host sep2015.archive.ensembl.org) no longer
+# works: that archive host is gone and biomaRt 2.36 cannot open archive hosts at all.
+# The same three attributes were fetched from the Ensembl 80 BioMart
+# (may2015.archive.ensembl.org, matching the r80 annotation) into data/ensembl80_t2g.tsv.
+transcripts_to_genes <- read.delim("../data/ensembl80_t2g.tsv", header = FALSE, stringsAsFactors = FALSE,
+  quote = "", col.names = c("ensembl_transcript_id", "ensembl_gene_id", "external_gene_name"))
 transcripts_to_genes <- dplyr::rename(transcripts_to_genes,
   target_id = ensembl_transcript_id, ens_gene = ensembl_gene_id)
 
