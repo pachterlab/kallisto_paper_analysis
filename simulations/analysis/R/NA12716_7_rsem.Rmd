@@ -502,10 +502,11 @@ dgd_unique <- dgd %>%
 Get gene names from ensembl:
 
 ```{r}
-mart <- biomaRt::useMart(dataset = "hsapiens_gene_ensembl",
-  biomart="ENSEMBL_MART_ENSEMBL", host="sep2015.archive.ensembl.org")
-gene_names <- biomaRt::getBM(attributes = c("ensembl_transcript_id",
-  "ensembl_gene_id"), mart = mart)
+# REPRODUCTION: the original biomaRt query (host sep2015.archive.ensembl.org) no longer works
+# (see Q5); same attributes read from the Ensembl 80 BioMart download used in seqc/.
+gene_names <- read.delim("../../../seqc/data/ensembl80_t2g.tsv", header = FALSE,
+  stringsAsFactors = FALSE, quote = "",
+  col.names = c("ensembl_transcript_id", "ensembl_gene_id", "external_gene_name"))[, 1:2]
 ```
 
 ```{r}
