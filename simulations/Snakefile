@@ -135,7 +135,7 @@ rule emsar_index:
     output:
         "{0}/{1}_emsar.rsh".format(IDX, ANNO_PREFIX)
     shell:
-        '{EMSAR_BUILD} -P -p 4 {ANNO_FA} 75 {IDX} {ANNO_PREFIX}_emsar'
+        '{EMSAR_BUILD} -P -p 1 {ANNO_FA} 75 {IDX} {ANNO_PREFIX}_emsar'
 
 
 ########################################################################
