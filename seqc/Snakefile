@@ -100,7 +100,7 @@ rule get_pcr:
         'data/gene_pcr.rds',
         'data/qpcra_processed.rds'
     shell:
-        source_r('R', 'get_qpcr.R')
+        source_r('R', 'get_qpcr_reconstructed.R')  # REPRODUCTION: R/get_qpcr.R is not in the repo
 
 
 ########################################################################
